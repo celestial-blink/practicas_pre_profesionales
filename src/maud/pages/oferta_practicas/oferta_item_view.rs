@@ -14,7 +14,7 @@ pub fn oferta_item_view(oferta: Oferta) -> Markup {
     let wrapper_class = "[&_ul]:list-disc [&_ul,&_ol]:ml-4 [&_ol]:list-decimal [&_a]:text-blue-500 [&_a]:hover:underline [&_strong]:text-white";
 
     html!(
-        section class="bg-theme-glass p-8 rounded-4xl border-blue-500/20" {
+        section class="bg-theme-glass p-4 md:p-8 rounded-4xl border-blue-500/20" {
             div class="flex items-center justify-between gap-4 mb-2" {
                 @if expired {
                     div class="flex gap-1 w-max bg-red-500/20 text-red-500 px-2 py-1 rounded-full font-bold text-sm" {
@@ -33,14 +33,14 @@ pub fn oferta_item_view(oferta: Oferta) -> Markup {
                 }
                 @if let Some(creado_en) = oferta.creado_en {
                     div class="flex gap-1 w-max bg-blue-500/20 text-blue-500 px-2 py-1 rounded-full text-sm" {
-                        "Publicado el " (format_date_human_es(&TDate::OffsetDateTime(creado_en)))
+                        span class="hidden md:inline" { "Publicado el " } (format_date_human_es(&TDate::OffsetDateTime(creado_en)))
                     }
                 }
             }
-            div class="flex gap-2 items-center" {
+            div class="flex flex-col md:flex-row gap-2 items-center" {
                 img src=(format!("/public/images/organizaciones/{}", oferta.logo_org)) class="size-20 bg-white p-2 rounded-lg object-contain" alt=(format!("Logo de {}", oferta.nombre_org));
                 div {
-                    h1 class="text-3xl md:text-4xl font-extrabold" {
+                    h1 class="text-2xl md:text-4xl font-extrabold" {
                         (oferta.titulo)
                     }
                     p class="text-blue-400 font-semibold text-lg mt-1" {
@@ -104,7 +104,7 @@ pub fn oferta_item_view(oferta: Oferta) -> Markup {
             }
         }
         br;
-        section class="bg-theme-glass p-8 rounded-4xl border-blue-500/20 relative overflow-hidden before:block bofore:w-full before:h-full before:bg-purple-500/10 before:absolute before:top-0 before:left-0 before:right-0 before:bottom-0 before:z-0" {
+        section class="bg-theme-glass p-4 md:p-8 rounded-4xl border-blue-500/20 relative overflow-hidden before:block bofore:w-full before:h-full before:bg-purple-500/10 before:absolute before:top-0 before:left-0 before:right-0 before:bottom-0 before:z-0" {
             div class="flex flex-col gap-2 relative z-10" {
                 h3 class="text-lg font-bold text-white" {
                     "Contenido:"
@@ -143,7 +143,7 @@ pub fn oferta_item_view(oferta: Oferta) -> Markup {
             }
         }
         br;
-        section class="bg-theme-glass p-8 rounded-4xl border-blue-500/20 target:outline-2 outline-offset-4 outline-rose-500 relative" id="info" {
+        section class="bg-theme-glass p-4 md:p-8 rounded-4xl border-blue-500/20 target:outline-2 outline-offset-4 outline-rose-500 relative" id="info" {
             div class=(format!("flex flex-col gap-4 {}", wrapper_class)) {
                 div class="flex flex-col gap-2" {
                     h2 class="text-xl font-bold" {
