@@ -16,7 +16,7 @@ pub fn meta() -> HashMap<String, String> {
         ("canonical".to_owned(), "https://www.practicasperupro.com".to_owned()),
         // Open Graph
         ("og:type".to_owned(), "website".to_owned()),
-        ("og:site_name".to_owned(), "Practicas Pre y Profesionales Perú".to_owned()),
+        ("og:site_name".to_owned(), "Prácticas Pre y Profesionales Perú".to_owned()),
         (
             "og:description".to_owned(),
             "Explora todas las ofertas de prácticas pre y profesionales en el sector público peruano organizadas por perfil. Encuentra la oportunidad que se ajusta a tu formación y aplica hoy.".to_owned(),

@@ -65,7 +65,7 @@ pub async fn convocatorias_practicas(
 
         let mut meta = meta();
         let og_title = format!(
-            "{} - Practicas Pre y Profesionales Perú",
+            "{} - Prácticas Pre y Profesionales Perú",
             convocatoria.as_ref().unwrap().titulo
         );
         meta.insert("og:title".to_owned(), og_title.clone());

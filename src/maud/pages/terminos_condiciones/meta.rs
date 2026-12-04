@@ -17,7 +17,7 @@ pub fn meta() -> HashMap<&'static str, &'static str> {
         // Open Graph
         ("og:title", "Términos y Condiciones - Prácticas Perú Pro"),
         ("og:type", "website"),
-        ("og:site_name", "Practicas Pre y Profesionales Perú"),
+        ("og:site_name", "Prácticas Pre y Profesionales Perú"),
         (
             "og:description",
             "Lee los términos y condiciones de uso de nuestro portal de convocatorias de prácticas pre y profesionales en entidades públicas del Perú antes de registrarte o postular.",

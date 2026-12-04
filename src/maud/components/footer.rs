@@ -30,8 +30,8 @@ pub fn footer() -> Markup {
                     }
                 }
             }
-            p class="text-slate-50 text-center text-sm" {
-                "© 2026 Practicas Perú Pro. Todos los derechos reservados."
+            p class="text-slate-300 text-center text-xs" {
+                "© 2026 Prácticas Perú Pro. Todos los derechos reservados."
             }
         }
     }

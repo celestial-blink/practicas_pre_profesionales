@@ -13,7 +13,7 @@ pub struct LastConvocatoriaProps {
 
 pub fn last_convocatoria(props: LastConvocatoriaProps) -> Markup {
     html!(
-        section class="py-20 bg-slate-950/50" id="practicas" {
+        section class="py-10 bg-slate-950/50" id="practicas" {
             div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" {
                 h2 class="text-3xl font-bold mb-10" {
                     "Convocatorias Recientes"

@@ -1,5 +1,5 @@
 [Unit]
-Description=Practicas peru pro
+Description=Prácticas peru pro
 After=network.target mariadb.service
 Wants=network.target
 

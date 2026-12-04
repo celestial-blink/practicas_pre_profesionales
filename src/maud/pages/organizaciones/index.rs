@@ -55,17 +55,28 @@ pub async fn organizaciones_view(state: Data<RwLock<State>>) -> Markup {
                 main class="flex-1" {
                     div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12" {
                         @for (index, organizacion) in organizaciones.iter().enumerate() {
-                            a href=(format!("/organizacion/{}", organizacion.alias)) class="bg-theme-glass p-6 rounded-2xl flex flex-col relative hover:-translate-y-1 hover:bg-rose-500/10 hover:outline-2 outline-rose-500/30 outline-offset-2 transition-all duration-300" target="_blank" {
-                                @if index < 3 {
-                                    div class="absolute top-4 right-4 w-3 h-3 bg-rose-500 rounded-full animate-pulse" { }
+                            @let org_name = organizacion.organizacion.clone();
+                            a
+                                href=(format!("/organizacion/{}", organizacion.alias))
+                                class="bg-theme-glass p-4 rounded-2xl grid grid-cols-[80px_1fr] gap-4 relative hover:-translate-y-1 hover:bg-rose-500/10 hover:outline-2 outline-rose-500/30 outline-offset-2 transition-all duration-300"
+                                target="_blank" {
+                                    img
+                                        src=(format!("/public/images/organizaciones/{}", &organizacion.logo))
+                                        class="size-20 object-contain bg-white rounded-md p-1"
+                                        alt=(format!("Logo {}", org_name))
+                                        loading="lazy" {}
+                                    @if index < 3 {
+                                        div class="absolute top-4 right-4 w-3 h-3 bg-rose-500 rounded-full animate-pulse" { }
+                                    }
+                                    div class="flex flex-col gap-2 justify-center" {
+                                        h3 class="font-bold text-lg line-clamp-2" {
+                                            (org_name)
+                                        }
+                                        p class="text-blue-400 text-sm font-semibold" {
+                                            (format!("{} vacantes", organizacion.vacantes))
+                                        }
+                                    }
                                 }
-                                h3 class="font-bold text-lg" {
-                                    (organizacion.organizacion)
-                                }
-                                p class="text-blue-400 text-sm font-semibold" {
-                                    (format!("{} vacantes", organizacion.vacantes))
-                                }
-                            }
                         }
                     }
                 }

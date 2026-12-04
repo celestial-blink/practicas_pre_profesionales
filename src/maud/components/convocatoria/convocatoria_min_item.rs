@@ -39,7 +39,7 @@ pub fn convocatoria_min_content_item(convocatoria: ConvocatoriaMinItem) -> Marku
                                 (convocatoria.company)
                             }
                         }
-                        span class="bg-blue-500/20 text-blue-300 w-max text-sm px-2 py-1 rounded-md" {
+                        span class="bg-blue-500/20 text-blue-300 w-max text-sm px-2 py-1 rounded-full" {
                             (convocatoria.location)
                         }
                     }

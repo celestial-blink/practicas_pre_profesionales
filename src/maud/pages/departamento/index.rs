@@ -82,7 +82,7 @@ pub async fn departamento_view(
     let mut query_clone = query.clone();
     query_clone.id_region = Some(id as i8);
 
-    let limit = 2;
+    let limit = 20;
     let infrastructure = MariaDbQuery::new();
     let oferta_filter = OfertasFilter::new(&infrastructure);
 
@@ -101,14 +101,14 @@ pub async fn departamento_view(
     meta.insert(
         "og:title".to_owned(),
         format!(
-            "Practicas pre profesionales en {} - Practicas Pre y Profesionales en Perú",
+            "Prácticas pre profesionales en {} - Prácticas Pre y Profesionales en Perú",
             nombre
         ),
     );
 
     let markup = html!(
             (head_component(HeadProps {
-            title: format!("Practicas pre profesionales en {} - Practicas Pre y Profesionales en Perú", nombre),
+            title: format!("Prácticas pre profesionales en {} - Prácticas Pre y Profesionales en Perú", nombre),
             metadata: None,
             alternative_metadata: Some(meta),
             canonical: Some(format!("https://www.practicasperupro.com/departamento/{}", alias)),
@@ -122,15 +122,15 @@ pub async fn departamento_view(
         }))
         (header(header_items()))
         (hero(HeroProps {
-            title: format!("Prácticas pre y profesionales en {} - Practicas Pre y Profesionales en Perú", nombre),
-            description: format!("Encuentra las mejores prácticas pre y profesionales en {}", nombre),
+            title: format!("Prácticas Pre y Profesionales en {}", nombre),
+            description: format!("Explora ofertas de empresas e instituciones, filtra por organizaciones, modalidad, etc y revisa las bases para postular."),
         }))
-        section class="py-20 bg-slate-950/50" {
+        section class="pb-10 pt-4 bg-slate-950/50" {
             div class="flex flex-col gap-4 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" {
                 (top_search(TopSearchProps {
                     query_params: &query_clone,
                 }))
-                div class="grid grid-cols-1 lg:grid-cols-[300px_1fr] gap-4" {
+                div class="grid grid-cols-1 lg:grid-cols-[300px_1fr] gap-4 lg:gap-6" {
                     aside class="flex-1" {
                         (aside_filters(AsideFiltersProps {
                             organizaciones: &state.cache.organizaciones,

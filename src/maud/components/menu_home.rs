@@ -18,12 +18,12 @@ pub fn menu_home(
                         menu class="flex flex-col gap-2" {
                             li {
                                 a class="block p-2 rounded-md bg-slate-800 hover:bg-slate-700" {
-                                    "Practicas preprofesionales"
+                                    "Prácticas preprofesionales"
                                 }
                             }
                             li {
                                 a class="block p-2 rounded-md bg-slate-800 hover:bg-slate-700" {
-                                    "Practicas profesionales"
+                                    "Prácticas profesionales"
                                 }
                             }
                         }

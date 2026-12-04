@@ -7,7 +7,7 @@ pub struct HeroProps {
 
 pub fn hero(props: HeroProps) -> maud::Markup {
     html! {
-        section class="relative pt-32 pb-20 overflow-hidden bg-slate-950" {
+        section class="relative pt-24 pb-10 overflow-hidden bg-slate-950" {
             // Background glowing blur elements in Rose color
             div class="absolute -top-24 -left-24 w-96 h-96 bg-rose-600/10 rounded-full blur-3xl pointer-events-none" { }
             div class="absolute top-1/2 -right-24 w-80 h-80 bg-rose-900/5 rounded-full blur-3xl pointer-events-none" { }

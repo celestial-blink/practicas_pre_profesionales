@@ -18,12 +18,6 @@ pub fn aside_filters<'t>(props: AsideFiltersProps<'t>) -> Markup {
         "".to_string()
     };
 
-    let niveles = if let Some(n) = &props.query_params.niveles {
-        n
-    } else {
-        &vec![]
-    };
-
     let org_selected: Vec<Organizacion> = props
         .organizaciones
         .iter()
@@ -202,43 +196,6 @@ pub fn aside_filters<'t>(props: AsideFiltersProps<'t>) -> Markup {
                             input type="checkbox" class="w-4 h-4 rounded border-slate-700" data-ref="query_params";
                             span class="text-slate-400 group-hover:text-white transition" {
                                 "Profesionales"
-                            }
-                        }
-                    }
-                }
-                div {
-                    h3 class="text-sm font-bold text-slate-300 uppercase tracking-widest mb-4" {
-                        "Nivel académico"
-                    }
-                    div class="space-y-3" {
-                        label class="flex items-center space-x-3 cursor-pointer group" {
-                            input type="checkbox" class="w-4 h-4 rounded border-slate-700" name="niveles" value="1" checked[niveles.contains(&1)] data-ref="query_params";
-                            span class="text-slate-400 group-hover:text-white transition" {
-                                "Estudiantes técnicos"
-                            }
-                        }
-                        label class="flex items-center space-x-3 cursor-pointer group" {
-                            input type="checkbox" class="w-4 h-4 rounded border-slate-700" name="niveles" value="2" checked[niveles.contains(&2)] data-ref="query_params";
-                            span class="text-slate-400 group-hover:text-white transition" {
-                                "Egresados técnicos"
-                            }
-                        }
-                        label class="flex items-center space-x-3 cursor-pointer group" {
-                            input type="checkbox" class="w-4 h-4 rounded border-slate-700" name="niveles" value="3" checked[niveles.contains(&3)] data-ref="query_params";
-                            span class="text-slate-400 group-hover:text-white transition" {
-                                "Estudiantes universitarios"
-                            }
-                        }
-                        label class="flex items-center space-x-3 cursor-pointer group" {
-                            input type="checkbox" class="w-4 h-4 rounded border-slate-700" name="niveles" value="4" checked[niveles.contains(&4)] data-ref="query_params";
-                            span class="text-slate-400 group-hover:text-white transition" {
-                                "Egresados universitarios"
-                            }
-                        }
-                        label class="flex items-center space-x-3 cursor-pointer group" {
-                            input type="checkbox" class="w-4 h-4 rounded border-slate-700" name="niveles" value="5" checked[niveles.contains(&5)] data-ref="query_params";
-                            span class="text-slate-400 group-hover:text-white transition" {
-                                "Bachilleres"
                             }
                         }
                     }

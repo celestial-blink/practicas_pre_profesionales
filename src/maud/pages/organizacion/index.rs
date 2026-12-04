@@ -109,14 +109,14 @@ pub async fn organizacion_view(
     meta.insert(
         "og:title".to_owned(),
         format!(
-            "Practicas pre profesionales en {} - Practicas Pre y Profesionales en Perú",
+            "Prácticas pre profesionales en {} - Prácticas Pre y Profesionales en Perú",
             nombre_comercial
         ),
     );
 
     let markup = html!(
             (head_component(HeadProps {
-            title: format!("Practicas pre profesionales en {} - Practicas Pre y Profesionales en Perú", nombre_comercial),
+            title: format!("Prácticas pre profesionales en {} - Prácticas Pre y Profesionales en Perú", nombre_comercial),
             metadata: None,
             alternative_metadata: Some(meta),
             canonical: Some(format!("https://www.practicasperupro.com/organizacion/{}", alias)),
@@ -128,7 +128,7 @@ pub async fn organizacion_view(
         }))
         (header(header_items()))
         (hero(HeroProps {
-            title: format!("Prácticas pre y profesionales en {} - Practicas Pre y Profesionales en Perú", nombre_comercial),
+            title: format!("Prácticas pre y profesionales en {} - Prácticas Pre y Profesionales en Perú", nombre_comercial),
             description: format!("Encuentra las mejores prácticas pre y profesionales en {}", nombre_comercial),
         }))
         section class="py-20 bg-slate-950/50" {

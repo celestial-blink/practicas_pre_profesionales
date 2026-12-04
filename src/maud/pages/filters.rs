@@ -27,7 +27,7 @@ pub async fn page_filters() -> AwResult<Markup> {
 
     Ok(html! {
         (head_component(HeadProps {
-            title: "Practicas Pre y Profesionales Peru".to_string(),
+            title: "Prácticas Pre y Profesionales Peru".to_string(),
             metadata: None,
             alternative_metadata: None,
             canonical: Some("https://www.practicasperupro.com/practicas-peru".to_string()),

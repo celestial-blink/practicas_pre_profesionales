@@ -15,9 +15,9 @@ pub fn meta() -> HashMap<&'static str, &'static str> {
         ("author", "Practicasperupro"),
         ("canonical", "https://www.practicasperupro.com"),
         // Open Graph
-        ("og:title", "Practicas Pre y Profesionales Perú"),
+        ("og:title", "Prácticas Pre y Profesionales Perú"),
         ("og:type", "website"),
-        ("og:site_name", "Practicas Pre y Profesionales Perú"),
+        ("og:site_name", "Prácticas Pre y Profesionales Perú"),
         (
             "og:description",
             "Encuentra convocatorias de prácticas pre profesionales y profesionales en entidades del Estado peruano. Busca por región, tipo de formación u organización y postula fácilmente desde un solo lugar.",

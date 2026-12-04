@@ -17,7 +17,7 @@ pub fn meta() -> HashMap<&'static str, &'static str> {
         // Open Graph
         ("og:title", "Lista de organizaciones"),
         ("og:type", "website"),
-        ("og:site_name", "Practicas Pre y Profesionales Perú"),
+        ("og:site_name", "Prácticas Pre y Profesionales Perú"),
         (
             "og:description",
             "Busca prácticas en el sector público según tu departamento. Lima, Arequipa, Cusco y más: consulta cuántas convocatorias hay en cada región y accede directamente a ellas.",

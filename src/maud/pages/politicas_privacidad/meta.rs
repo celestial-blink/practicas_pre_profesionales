@@ -17,7 +17,7 @@ pub fn meta() -> HashMap<&'static str, &'static str> {
         // Open Graph
         ("og:title", "Politicas de Privacidad - Prácticas Perú Pro"),
         ("og:type", "website"),
-        ("og:site_name", "Practicas Pre y Profesionales Perú"),
+        ("og:site_name", "Prácticas Pre y Profesionales Perú"),
         (
             "og:description",
             "Conoce cómo recopilamos, usamos y protegemos tu información personal en nuestro portal de prácticas pre y profesionales en el sector público del Perú.",

@@ -2,7 +2,7 @@ use maud::{Markup, html};
 
 pub fn guide() -> Markup {
     html!(
-        section class="py-24 relative" {
+        section class="py-10 relative" {
             div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center" {
                 h2 class="text-3xl font-bold mb-16 italic" {
                     "Consigue tu práctica en 3 pasos"

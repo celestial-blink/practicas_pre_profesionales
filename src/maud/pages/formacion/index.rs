@@ -98,15 +98,12 @@ pub async fn formacion_view(
     let mut meta = meta();
     meta.insert(
         "og:title".to_owned(),
-        format!(
-            "Practicas pre y profesionales para {} - Practicas Pre y Profesionales en Perú",
-            nombre
-        ),
+        format!("Prácticas Pre y Profesionales para {}", nombre),
     );
 
     let markup = html!(
             (head_component(HeadProps {
-            title: format!("Practicas pre y profesionales para {} - Practicas Pre y Profesionales en Perú", nombre),
+            title: format!("Prácticas pre y profesionales para {} - Prácticas Pre y Profesionales en Perú", nombre),
             metadata: None,
             alternative_metadata: Some(meta),
             canonical: Some(format!("https://www.practicasperupro.com/formacion/{}", alias)),
@@ -121,14 +118,14 @@ pub async fn formacion_view(
         (header(header_items()))
         (hero(HeroProps {
             title: format!("Prácticas pre y profesionales para {}", nombre),
-            description: format!("Encuentra las mejores prácticas pre y profesionales para {}", nombre),
+            description: format!("Prácticas que se ajustan a tu etapa académica. Filtra por carrera, ciudad y modalidad."),
         }))
         section class="py-20 bg-slate-950/50" {
             div class="flex flex-col gap-4 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" {
                 (top_search(TopSearchProps {
                     query_params: &query_clone,
                 }))
-                div class="grid grid-cols-1 lg:grid-cols-[300px_1fr] gap-4" {
+                div class="grid grid-cols-1 lg:grid-cols-[300px_1fr] gap-4 lg:gap-6" {
                     aside class="flex-1" {
                         (aside_filters(AsideFiltersProps {
                             organizaciones: &state.cache.organizaciones,
