@@ -1,6 +1,6 @@
 use std::sync::RwLock;
 
-use actix_web::{HttpResponse, Responder, get, web};
+use actix_web::{HttpResponse, Responder, web};
 
 use crate::{
     general_types::State,
@@ -9,7 +9,6 @@ use crate::{
     },
 };
 
-#[get("/ruc/{ruc}")]
 pub async fn find_by_ruc(
     state: web::Data<RwLock<State>>,
     params: web::Path<String>,

@@ -35,7 +35,7 @@ pub fn main(props: MainProps) -> Markup {
         .unwrap_or(0);
 
     html!(
-        section class="flex flex-col gap-6" {
+        section class="flex flex-col gap-4" {
             (result_filters(ResultFiltersProps {
                 query_params: props.query_params
             }))

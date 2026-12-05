@@ -1,6 +1,6 @@
 use std::sync::RwLock;
 
-use actix_web::{HttpResponse, Responder, put, web};
+use actix_web::{HttpResponse, Responder, web};
 
 use crate::{
     general_types::State,
@@ -21,7 +21,6 @@ pub struct UpdateRequest {
     pub logo_file: Option<TempFile>,
 }
 
-#[put("/{id}")]
 pub async fn update(
     state: web::Data<RwLock<State>>,
     path: web::Path<i32>,

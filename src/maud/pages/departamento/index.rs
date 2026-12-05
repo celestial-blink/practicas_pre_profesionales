@@ -1,7 +1,7 @@
 use std::sync::RwLock;
 
 use actix_web::{
-    HttpResponse, get,
+    HttpResponse,
     web::{self, Data},
 };
 use maud::html;
@@ -38,7 +38,6 @@ use crate::{
     types::departamento::Departamento,
 };
 
-#[get("/departamento/{alias}")]
 pub async fn departamento_view(
     state: Data<RwLock<State>>,
     query: serde_qs::actix::QsQuery<OfertasFilterParamsDto>,
@@ -59,9 +58,8 @@ pub async fn departamento_view(
                 include_ads: true,
                 text_extra: None,
             }))
-            br;
-            br;
-            main {
+            (header(header_items()))
+            main class="pt-16" {
                 (
                     not_found_component(NotFoundComponentProps {
                         title: "Departamento no encontrado",
@@ -69,7 +67,6 @@ pub async fn departamento_view(
                     })
                 )
             }
-            (header(header_items()))
             (footer())
         };
         return HttpResponse::NotFound()
@@ -125,19 +122,19 @@ pub async fn departamento_view(
             title: format!("Prácticas Pre y Profesionales en {}", nombre),
             description: format!("Explora ofertas de empresas e instituciones, filtra por organizaciones, modalidad, etc y revisa las bases para postular."),
         }))
-        section class="pb-10 pt-4 bg-slate-950/50" {
-            div class="flex flex-col gap-4 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" {
+        section class="pt-4 pb-16 sm:pb-20 bg-slate-950 min-h-[60vh]" {
+            div class="flex flex-col gap-6 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" {
                 (top_search(TopSearchProps {
                     query_params: &query_clone,
                 }))
-                div class="grid grid-cols-1 lg:grid-cols-[300px_1fr] gap-4 lg:gap-6" {
-                    aside class="flex-1" {
+                div class="grid grid-cols-1 lg:grid-cols-[300px_1fr] gap-6 lg:gap-8 items-start" {
+                    aside class="min-w-0" {
                         (aside_filters(AsideFiltersProps {
                             organizaciones: &state.cache.organizaciones,
                             query_params: &query_clone,
                         }))
                     }
-                    main class="flex-1" {
+                    main class="min-w-0" {
                         (main(MainProps {
                             total_ofertas: oferta_result.total_activas as u32,
                             ofertas: oferta_result.ofertas_activas,

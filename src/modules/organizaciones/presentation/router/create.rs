@@ -1,6 +1,6 @@
 use std::sync::RwLock;
 
-use actix_web::{HttpResponse, Responder, post, web};
+use actix_web::{HttpResponse, Responder, web};
 
 use crate::{
     general_types::State,
@@ -22,7 +22,6 @@ pub struct CreateRequest {
     pub logo_file: TempFile,
 }
 
-#[post("/")]
 pub async fn create(
     state: web::Data<RwLock<State>>,
     MultipartForm(params): MultipartForm<CreateRequest>,

@@ -1,4 +1,3 @@
-use actix_web::get;
 use maud::{Markup, html};
 
 use crate::maud::components::{
@@ -9,7 +8,6 @@ use crate::maud::components::{
 use crate::maud::pages::general::header_items::header_items;
 use crate::maud::pages::terminos_condiciones::meta::meta;
 
-#[get("/terminos-condiciones")]
 pub async fn terminos_condiciones() -> Markup {
     html! {
         (head_component(HeadProps {
@@ -24,12 +22,13 @@ pub async fn terminos_condiciones() -> Markup {
             text_extra: None,
         }))
         (header(header_items()))
-        br;
-        br;
-        section class="py-20 bg-slate-950/50 min-h-screen text-slate-300" {
-            div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" {
-                main class="bg-theme-glass p-8 md:p-12 rounded-3xl border border-slate-800/50 shadow-2xl backdrop-blur-md" {
-                    h1 class="text-3xl md:text-4xl font-extrabold text-transparent bg-clip-text bg-linear-to-r from-rose-400 via-pink-500 to-purple-500 mb-2" {
+        section class="relative pt-24 sm:pt-28 pb-16 sm:pb-20 overflow-hidden bg-slate-950 min-h-screen text-slate-300" {
+            div class="absolute -top-24 -left-24 w-96 h-96 bg-rose-600/10 rounded-full blur-3xl pointer-events-none" { }
+            div class="absolute top-1/3 -right-24 w-80 h-80 bg-sky-600/10 rounded-full blur-3xl pointer-events-none" { }
+
+            div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8" {
+                main class="bg-slate-900/70 backdrop-blur-xl p-5 sm:p-8 md:p-12 rounded-3xl border border-slate-800/80 shadow-2xl shadow-black/30" {
+                    h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-transparent bg-clip-text bg-linear-to-r from-rose-400 via-pink-500 to-purple-500 mb-2 leading-tight" {
                         "Términos y Condiciones de Uso"
                     }
                     p class="text-sm text-slate-400 mb-8" {

@@ -13,14 +13,14 @@ pub fn result_filters(props: ResultFiltersProps) -> maud::Markup {
     }
 
     maud::html! {
-        section class="flex flex-col gap-2" {
-            h3 class="text-sm font-bold text-slate-300 uppercase tracking-widest" {
+        section class="flex flex-col gap-2.5" {
+            h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest" {
                 "Filtros aplicados:"
             }
             ul class="flex gap-2 flex-wrap" onclick="handle_remove_filter(event)" {
                 @if let Some(modalidad_practicas) = &props.query_params.modalidad_practicas {
-                    li class="inline-flex gap-2 items-center px-4 py-1 border border-rose-700 rounded-full bg-rose-950/30" {
-                        span class="text-sm text-slate-300" {
+                    li class="inline-flex gap-1.5 items-center px-3 py-1 border border-rose-500/40 rounded-full bg-rose-500/10" {
+                        span class="text-xs sm:text-sm text-rose-200 font-medium" {
                             @match modalidad_practicas {
                                 0 => "Pre-profesionales",
                                 1 => "Profesionales",
@@ -30,13 +30,13 @@ pub fn result_filters(props: ResultFiltersProps) -> maud::Markup {
                         }
                         button
                             type="button"
-                            class="text-slate-300 hover:text-white transition-colors"
+                            class="text-rose-300 hover:text-white transition-colors cursor-pointer"
                             title="Quitar filtro"
                             data-key="modalidad_practicas"
                             data-id=(modalidad_practicas)
                             aria-label="Quitar filtro"
                             {
-                                svg xmlns="http://www.w3.org/2000/svg" class="pointer-events-none" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" {
+                                svg xmlns="http://www.w3.org/2000/svg" class="size-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" {
                                     path stroke="none" d="M0 0h24v24H0z" fill="none" { }
                                     path d="M18 6l-12 12"  { }
                                     path d="M6 6l12 12" { }
@@ -46,8 +46,8 @@ pub fn result_filters(props: ResultFiltersProps) -> maud::Markup {
                 }
                 @if let Some(niveles) = &props.query_params.niveles {
                     @for nivel in niveles {
-                        li class="inline-flex gap-2 items-center px-4 py-1 border border-rose-700 rounded-full bg-rose-950/30" {
-                            span class="text-sm text-slate-300" {
+                        li class="inline-flex gap-1.5 items-center px-3 py-1 border border-rose-500/40 rounded-full bg-rose-500/10" {
+                            span class="text-xs sm:text-sm text-rose-200 font-medium" {
                                 @match nivel {
                                     1 => "Est. Técnicos",
                                     2 => "Egr. Técnicos",
@@ -59,13 +59,13 @@ pub fn result_filters(props: ResultFiltersProps) -> maud::Markup {
                             }
                             button
                                 type="button"
-                                class="text-slate-300 hover:text-white transition-colors"
+                                class="text-rose-300 hover:text-white transition-colors cursor-pointer"
                                 data-key="niveles"
                                 data-id=(nivel)
                                 title="Quitar filtro"
                                 aria-label="Quitar filtro"
                                 {
-                                    svg xmlns="http://www.w3.org/2000/svg" class="pointer-events-none" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" {
+                                    svg xmlns="http://www.w3.org/2000/svg" class="size-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" {
                                         path stroke="none" d="M0 0h24v24H0z" fill="none" { }
                                         path d="M18 6l-12 12"  { }
                                         path d="M6 6l12 12" { }

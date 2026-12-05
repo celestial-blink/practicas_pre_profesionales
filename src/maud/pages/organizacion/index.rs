@@ -1,7 +1,7 @@
 use std::sync::RwLock;
 
 use actix_web::{
-    HttpResponse, get,
+    HttpResponse,
     web::{self, Data},
 };
 use maud::html;
@@ -38,7 +38,6 @@ use crate::{
     },
 };
 
-#[get("/organizacion/{alias}")]
 pub async fn organizacion_view(
     state: Data<RwLock<State>>,
     query: serde_qs::actix::QsQuery<OfertasFilterParamsDto>,
@@ -65,9 +64,8 @@ pub async fn organizacion_view(
                 include_ads: true,
                 text_extra: None,
             }))
-            br;
-            br;
-            main {
+            (header(header_items()))
+            main class="pt-16" {
                 (
                     not_found_component(NotFoundComponentProps {
                         title: "Organizacion no encontrada",
@@ -75,7 +73,6 @@ pub async fn organizacion_view(
                     })
                 )
             }
-            (header(header_items()))
             (footer())
         };
         return HttpResponse::NotFound()
@@ -131,18 +128,18 @@ pub async fn organizacion_view(
             title: format!("Prácticas pre y profesionales en {} - Prácticas Pre y Profesionales en Perú", nombre_comercial),
             description: format!("Encuentra las mejores prácticas pre y profesionales en {}", nombre_comercial),
         }))
-        section class="py-20 bg-slate-950/50" {
-            div class="flex flex-col gap-4 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" {
+        section class="pt-4 pb-16 sm:pb-20 bg-slate-950 min-h-[60vh]" {
+            div class="flex flex-col gap-6 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" {
                 (top_search(TopSearchProps {
                     query_params: &query_clone,
                 }))
-                div class="grid grid-cols-1 lg:grid-cols-[300px_1fr] gap-4" {
-                    aside class="flex-1" {
+                div class="grid grid-cols-1 lg:grid-cols-[300px_1fr] gap-6 lg:gap-8 items-start" {
+                    aside class="min-w-0" {
                         (aside_filters(AsideFiltersProps {
                             query_params: &query_clone,
                         }))
                     }
-                    main class="flex-1" {
+                    main class="min-w-0" {
                         (main(MainProps {
                             total_ofertas: oferta_result.total_activas as u32,
                             ofertas: oferta_result.ofertas_activas,

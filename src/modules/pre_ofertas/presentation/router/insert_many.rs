@@ -1,7 +1,7 @@
 use std::sync::RwLock;
 
 use actix_web::{
-    HttpResponse, Responder, post,
+    HttpResponse, Responder,
     web::{self, Data},
 };
 
@@ -14,7 +14,6 @@ use crate::{
     },
 };
 
-#[post("/insert-many")]
 pub async fn insert_many(
     state: Data<RwLock<State>>,
     pre_ofertas: web::Json<Vec<CreatePreOfertasDto>>,

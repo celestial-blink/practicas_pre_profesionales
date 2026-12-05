@@ -22,15 +22,15 @@ pub fn pagination(props: PaginationProps) -> Markup {
     };
 
     html!(
-        nav class="pt-8 flex justify-center space-x-2" aria-label="Navegacion de paginas" {
-            ul class="flex gap-2 flex-wrap"{
+        nav class="pt-8 flex justify-center" aria-label="Navegacion de paginas" {
+            ul class="flex gap-2 flex-wrap justify-center" {
                 @if pages.len() > 1 && page > 1 {
                     li {
                         a
                         href=(format!("?{}", serde_qs::to_string(&set_page_params(page - 1)).unwrap_or("".to_string())))
-                        class="flex items-center justify-center w-10 h-10 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition-colors cursor-pointer"
+                        class="flex items-center justify-center size-10 rounded-full bg-slate-900/80 hover:bg-slate-800 border border-slate-700/70 text-slate-300 hover:text-white transition-colors cursor-pointer"
                         {
-                            svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" {
+                            svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" {
                                 path stroke="none" d="M0 0h24v24H0z" fill="none" { }
                                 path d="M15 6l-6 6l6 6" { }
                             }
@@ -39,7 +39,7 @@ pub fn pagination(props: PaginationProps) -> Markup {
                 }
                 @for p in pages.iter() {
                     @if *p == page as u32 {
-                        li class="flex items-center justify-center w-10 h-10 rounded-full font-semibold text-white bg-rose-500" {
+                        li class="flex items-center justify-center size-10 rounded-full font-semibold text-white bg-rose-600 border border-rose-400/30 shadow-md shadow-rose-600/30" {
                             span {
                                 (p)
                             }
@@ -48,7 +48,7 @@ pub fn pagination(props: PaginationProps) -> Markup {
                         li {
                             a
                             href=(format!("?{}", serde_qs::to_string(&set_page_params(*p as i32)).unwrap_or("".to_string())))
-                            class="flex items-center justify-center w-10 h-10 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition-colors cursor-pointer" {
+                            class="flex items-center justify-center size-10 rounded-full bg-slate-900/80 hover:bg-slate-800 border border-slate-700/70 text-slate-300 hover:text-white transition-colors cursor-pointer" {
                                 (p)
                             }
                         }
@@ -58,10 +58,10 @@ pub fn pagination(props: PaginationProps) -> Markup {
                     li {
                         a
                         href=(format!("?{}", serde_qs::to_string(&set_page_params(page as i32 + 1)).unwrap_or("".to_string())))
-                        class="flex items-center justify-center w-10 h-10 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition-colors cursor-pointer"
+                        class="flex items-center justify-center size-10 rounded-full bg-slate-900/80 hover:bg-slate-800 border border-slate-700/70 text-slate-300 hover:text-white transition-colors cursor-pointer"
                         {
-                            svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" {
-                                path path stroke="none" d="M0 0h24v24H0z" fill="none"  { }
+                            svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" {
+                                path stroke="none" d="M0 0h24v24H0z" fill="none"  { }
                                 path d="M9 6l6 6l-6 6" { }
                             }
                         }

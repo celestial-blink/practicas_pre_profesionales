@@ -12,13 +12,13 @@ mod types;
 use std::sync::RwLock;
 
 use crate::general_types::CacheState;
+use crate::general_types::State;
 use crate::middleware::api_auth_middleware::api_auth_middleware;
 use crate::modules::convocatorias::presentation::router as convocatoria_router;
 use crate::modules::ofertas::presentation::router as oferta_router;
 use crate::modules::organizaciones::application::find_all::FindAll;
 use crate::modules::organizaciones::infrastructure::mariadb_query_repository::MariadbQueryRepository;
 use crate::modules::organizaciones::presentation::router as organizacion_router;
-use crate::{general_types::State, maud::pages::filters::page_filters};
 
 use actix_multipart::form::tempfile::TempFileConfig;
 use actix_web::HttpResponse;
@@ -82,18 +82,17 @@ async fn main() -> std::io::Result<()> {
             )
             .wrap(TracingLogger::default())
             .service(health_check)
-            .service(maud::pages::home::index::home_index)
-            .service(maud::pages::convocatorias_practicas::index::convocatorias_practicas)
-            .service(maud::pages::oferta_practicas::index::oferta_practicas)
-            .service(maud::pages::departamentos::index::departamentos_view)
-            .service(maud::pages::organizaciones::index::organizaciones_view)
-            .service(maud::pages::busqueda::index::busqueda_view)
-            .service(maud::pages::terminos_condiciones::index::terminos_condiciones)
-            .service(maud::pages::politicas_privacidad::index::politicas_privacidad)
-            .service(maud::pages::departamento::index::departamento_view)
-            .service(maud::pages::formacion::index::formacion_view)
-            .service(maud::pages::organizacion::index::organizacion_view)
-            .service(page_filters)
+            .route("/", web::get().to(maud::pages::home::index::home_index))
+            .route("/convocatorias-practicas/{alias}", web::get().to(maud::pages::convocatorias_practicas::index::convocatorias_practicas))
+            .route("/oferta-practicas/{alias}", web::get().to(maud::pages::oferta_practicas::index::oferta_practicas))
+            .route("/departamentos", web::get().to(maud::pages::departamentos::index::departamentos_view))
+            .route("/organizaciones", web::get().to(maud::pages::organizaciones::index::organizaciones_view))
+            .route("/busqueda", web::get().to(maud::pages::busqueda::index::busqueda_view))
+            .route("/terminos-condiciones", web::get().to(maud::pages::terminos_condiciones::index::terminos_condiciones))
+            .route("/politicas-privacidad", web::get().to(maud::pages::politicas_privacidad::index::politicas_privacidad))
+            .route("/departamento/{alias}", web::get().to(maud::pages::departamento::index::departamento_view))
+            .route("/formacion/{alias}", web::get().to(maud::pages::formacion::index::formacion_view))
+            .route("/organizacion/{alias}", web::get().to(maud::pages::organizacion::index::organizacion_view))
             .default_service(web::route().to(maud::pages::not_found::index::not_found_view))
             .app_data(general_state.clone())
             .app_data(TempFileConfig::default().directory(&temp_dir))
@@ -103,19 +102,19 @@ async fn main() -> std::io::Result<()> {
                     .route("/validate-auth", web::get().to(|| async { "Is valid" }))
                     .service(
                         web::scope("/pre-ofertas")
-                            .service(modules::pre_ofertas::presentation::router::insert_many::insert_many)
-                            .service(modules::pre_ofertas::presentation::router::find_by_search::find_by_search)
-                            .service(modules::pre_ofertas::presentation::router::create::create)
-                            .service(modules::pre_ofertas::presentation::router::update::update)
-                            .service(modules::pre_ofertas::presentation::router::find_by_id::find_by_id)
+                            .route("/insert-many", web::post().to(modules::pre_ofertas::presentation::router::insert_many::insert_many))
+                            .route("/search", web::get().to(modules::pre_ofertas::presentation::router::find_by_search::find_by_search))
+                            .route("/", web::post().to(modules::pre_ofertas::presentation::router::create::create))
+                            .route("/{id}", web::put().to(modules::pre_ofertas::presentation::router::update::update))
+                            .route("/{id}", web::get().to(modules::pre_ofertas::presentation::router::find_by_id::find_by_id))
                     )
                     .service(
                         web::scope("/organizaciones")
-                            .service(organizacion_router::find_by_search::find_by_search)
-                            .service(organizacion_router::create::create)
-                            .service(organizacion_router::update::update)
-                            .service(organizacion_router::find_by_id::find_by_id)
-                            .service(organizacion_router::find_by_ruc::find_by_ruc)
+                            .route("/search", web::get().to(organizacion_router::find_by_search::find_by_search))
+                            .route("/", web::post().to(organizacion_router::create::create))
+                            .route("/{id}", web::put().to(organizacion_router::update::update))
+                            .route("/{id}", web::get().to(organizacion_router::find_by_id::find_by_id))
+                            .route("/ruc/{ruc}", web::get().to(organizacion_router::find_by_ruc::find_by_ruc))
                     )
                     .service(
                         web::scope("/ofertas")

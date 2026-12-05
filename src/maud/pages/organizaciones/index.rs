@@ -1,6 +1,6 @@
 use std::sync::RwLock;
 
-use actix_web::{get, web::Data};
+use actix_web::web::Data;
 use maud::{Markup, html};
 
 use crate::{
@@ -22,7 +22,6 @@ use crate::{
     },
 };
 
-#[get("/organizaciones")]
 pub async fn organizaciones_view(state: Data<RwLock<State>>) -> Markup {
     let infrastructure = MariaDbQuery::new();
     let get_count_ofertas = GetCountOfertasByOrganizacion::new(infrastructure);
@@ -50,29 +49,29 @@ pub async fn organizaciones_view(state: Data<RwLock<State>>) -> Markup {
         }))
         (header(header_items()))
         (hero::hero())
-        section class="py-20 bg-slate-950/50" {
-            div class="flex flex-col gap-4 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" {
+        section class="pt-6 pb-16 sm:pb-20 bg-slate-950 min-h-[60vh]" {
+            div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" {
                 main class="flex-1" {
-                    div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12" {
+                    div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5" {
                         @for (index, organizacion) in organizaciones.iter().enumerate() {
                             @let org_name = organizacion.organizacion.clone();
                             a
                                 href=(format!("/organizacion/{}", organizacion.alias))
-                                class="bg-theme-glass p-4 rounded-2xl grid grid-cols-[80px_1fr] gap-4 relative hover:-translate-y-1 hover:bg-rose-500/10 hover:outline-2 outline-rose-500/30 outline-offset-2 transition-all duration-300"
+                                class="group bg-slate-900/70 backdrop-blur-xl p-4 sm:p-5 rounded-2xl border border-slate-800/80 grid grid-cols-[64px_1fr] sm:grid-cols-[72px_1fr] gap-4 items-center relative hover:-translate-y-1 hover:bg-rose-500/10 hover:border-rose-500/40 transition-all duration-300 shadow-md shadow-black/20"
                                 target="_blank" {
                                     img
                                         src=(format!("/public/images/organizaciones/{}", &organizacion.logo))
-                                        class="size-20 object-contain bg-white rounded-md p-1"
+                                        class="size-16 sm:size-18 object-contain bg-white rounded-xl p-1.5 ring-1 ring-white/15"
                                         alt=(format!("Logo {}", org_name))
                                         loading="lazy" {}
                                     @if index < 3 {
-                                        div class="absolute top-4 right-4 w-3 h-3 bg-rose-500 rounded-full animate-pulse" { }
+                                        div class="absolute top-4 right-4 size-2.5 bg-rose-500 rounded-full animate-pulse" { }
                                     }
-                                    div class="flex flex-col gap-2 justify-center" {
-                                        h3 class="font-bold text-lg line-clamp-2" {
+                                    div class="flex flex-col gap-1 justify-center min-w-0 pr-4" {
+                                        h3 class="font-bold text-base sm:text-lg text-white group-hover:text-rose-300 transition-colors line-clamp-2 leading-snug" {
                                             (org_name)
                                         }
-                                        p class="text-blue-400 text-sm font-semibold" {
+                                        p class="text-sky-400 text-xs sm:text-sm font-semibold" {
                                             (format!("{} vacantes", organizacion.vacantes))
                                         }
                                     }

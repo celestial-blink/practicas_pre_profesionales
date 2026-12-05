@@ -1,7 +1,7 @@
 use std::sync::RwLock;
 
 use actix_web::{
-    HttpResponse, get,
+    HttpResponse,
     web::{self, Data},
 };
 use maud::html;
@@ -36,7 +36,6 @@ use crate::{
     },
 };
 
-#[get("/oferta-practicas/{alias}")]
 pub async fn oferta_practicas(
     state: Data<RwLock<State>>,
     alias: web::Path<String>,
@@ -82,19 +81,20 @@ pub async fn oferta_practicas(
                     include_ads: true,
                     text_extra: None,
                 }))
-                br;
-                br;
-                section class="py-20 bg-slate-950/50" {
-                    div class="grid grid-cols-1 lg:grid-cols-[1fr_400px] gap-4 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" {
-                        main class="flex-1" {
+                (header(header_items()))
+                section class="relative pt-24 sm:pt-28 pb-16 sm:pb-20 overflow-hidden bg-slate-950 min-h-screen" {
+                    div class="absolute -top-24 -left-24 w-96 h-96 bg-rose-600/10 rounded-full blur-3xl pointer-events-none" { }
+                    div class="absolute top-1/3 -right-24 w-80 h-80 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" { }
+
+                    div class="relative z-10 grid grid-cols-1 lg:grid-cols-[1fr_360px] xl:grid-cols-[1fr_400px] gap-6 lg:gap-8 items-start max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" {
+                        main class="min-w-0" {
                             (oferta_item_view(oferta))
                         }
-                        aside class="flex-1" {
+                        aside class="min-w-0" {
                             (last_convocatoria_view(last_convocatorias))
                         }
                     }
                 }
-                (header(header_items()))
                 (footer())
             };
             HttpResponse::Ok().body(html.into_string())
@@ -112,9 +112,8 @@ pub async fn oferta_practicas(
                     include_ads: true,
                     text_extra: None,
                 }))
-                br;
-                br;
-                main {
+                (header(header_items()))
+                main class="pt-16" {
                     (
                         not_found_component(NotFoundComponentProps {
                             title: "Oferta no encontrada",
@@ -122,7 +121,6 @@ pub async fn oferta_practicas(
                         })
                     )
                 }
-                (header(header_items()))
                 (footer())
             };
 

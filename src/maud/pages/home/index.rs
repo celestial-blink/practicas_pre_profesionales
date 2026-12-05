@@ -1,6 +1,6 @@
 use std::sync::RwLock;
 
-use actix_web::{Result as AwResult, get, web::Data};
+use actix_web::{Result as AwResult, web::Data};
 use maud::{Markup, html};
 
 use crate::{
@@ -31,7 +31,6 @@ use crate::{
     },
 };
 
-#[get("/")]
 pub async fn home_index(state: Data<RwLock<State>>) -> AwResult<Markup> {
     let convocatoria_query_port = MariaDbQuery::new();
     let get_all_actives = GetAllActives::new(convocatoria_query_port);

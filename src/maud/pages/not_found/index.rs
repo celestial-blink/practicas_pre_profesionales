@@ -25,14 +25,13 @@ pub async fn not_found_view() -> impl Responder {
             include_ads: true,
             text_extra: None,
         }))
-        br;
-        br;
-        br;
-        (not_found_component(NotFoundComponentProps {
-            title: "Página no encontrada",
-            description: "La página que buscas no existe o ha sido movida.",
-        }))
         (header(header_items()))
+        main class="pt-16" {
+            (not_found_component(NotFoundComponentProps {
+                title: "Página no encontrada",
+                description: "La página que buscas no existe o ha sido movida.",
+            }))
+        }
     };
 
     HttpResponse::NotFound()

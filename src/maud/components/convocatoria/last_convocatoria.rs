@@ -11,10 +11,11 @@ pub fn last_convocatoria_view(convocatorias: Vec<ConvocatoriaMinItem>) -> Markup
     html!(
         section {
             div {
-                h2 class="text-xl font-bold mb-4" {
-                    "Ultimas convocatorias"
+                h2 class="text-lg sm:text-xl font-bold text-white tracking-tight flex items-center gap-2.5 mb-5" {
+                    span class="w-1 h-5 rounded-full bg-rose-500" {}
+                    "Últimas convocatorias"
                 }
-                div class="flex flex-col gap-6" {
+                div class="flex flex-col gap-4" {
                     @for convocatoria in convocatorias {
                         (convocatoria_min_content_sm_item(convocatoria))
                     }
