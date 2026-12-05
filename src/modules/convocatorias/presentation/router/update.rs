@@ -1,6 +1,6 @@
 use std::sync::RwLock;
 
-use actix_web::{HttpResponse, Responder, put, web};
+use actix_web::{HttpResponse, Responder, web};
 
 use crate::{
     general_types::State,
@@ -11,7 +11,6 @@ use crate::{
     },
 };
 
-#[put("/{id}")]
 pub async fn update(
     state: web::Data<RwLock<State>>,
     params: web::Json<UpdateConvocatoriaDto>,

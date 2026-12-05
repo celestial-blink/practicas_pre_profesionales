@@ -1,6 +1,6 @@
 use std::sync::RwLock;
 
-use actix_web::{HttpResponse, Responder, get, web};
+use actix_web::{HttpResponse, Responder, web};
 
 use crate::{
     general_types::State,
@@ -10,7 +10,6 @@ use crate::{
     },
 };
 
-#[get("/search")]
 pub async fn find_by_search(
     state: web::Data<RwLock<State>>,
     params: web::Query<SearchParams>,

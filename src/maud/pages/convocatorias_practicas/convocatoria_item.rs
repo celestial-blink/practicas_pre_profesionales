@@ -87,7 +87,7 @@ pub fn convocatoria_item_view(convocatoria: Convocatoria) -> Markup {
                     span class="w-1 h-5 rounded-full bg-rose-500 shrink-0" {}
                     "Lista de vacantes"
                 }
-                div class=(format!("flex flex-col gap-4 text-slate-300 text-sm sm:text-base {}", wrapper_class)) {
+                div class="convocatorias flex flex-col gap-4 text-slate-300 text-sm sm:text-base" {
                     (PreEscaped(convocatoria.texto.unwrap_or_default()))
                 }
             }

@@ -201,7 +201,7 @@ pub fn oferta_item_view(oferta: Oferta) -> Markup {
             }
 
             @if let Some(como_postular) = oferta.como_postular {
-                section class="scroll-mt-24 bg-gradient-to-br from-rose-950/40 via-slate-900/85 to-slate-900/95 backdrop-blur-xl p-5 sm:p-7 md:p-8 rounded-3xl border border-rose-500/25 shadow-xl shadow-rose-950/20 target:ring-2 target:ring-rose-500/70 transition-all" id="como-postular" {
+                section class="scroll-mt-24 bg-linear-to-br from-rose-950/40 via-slate-900/85 to-slate-900/95 backdrop-blur-xl p-5 sm:p-7 md:p-8 rounded-3xl border border-rose-500/25 shadow-xl shadow-rose-950/20 target:ring-2 target:ring-rose-500/70 transition-all" id="como-postular" {
                     div class=(format!("flex flex-col gap-3 {}", wrapper_class)) {
                         h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2.5" {
                             span class="w-1 h-5 rounded-full bg-rose-500" {}
@@ -242,7 +242,7 @@ pub fn oferta_item_view(oferta: Oferta) -> Markup {
                 }
             }
 
-            section class="scroll-mt-24 bg-gradient-to-br from-sky-950/35 via-slate-900/80 to-slate-900/95 backdrop-blur-xl p-5 sm:p-7 md:p-8 rounded-3xl border border-sky-500/20 shadow-lg shadow-black/20 target:ring-2 target:ring-rose-500/70 transition-all" id="recomendaciones" {
+            section class="scroll-mt-24 bg-linear-to-br from-sky-950/35 via-slate-900/80 to-slate-900/95 backdrop-blur-xl p-5 sm:p-7 md:p-8 rounded-3xl border border-sky-500/20 shadow-lg shadow-black/20 target:ring-2 target:ring-rose-500/70 transition-all" id="recomendaciones" {
                 div class="flex flex-col gap-4" {
                     h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2.5 leading-snug" {
                         span class="w-1 h-5 rounded-full bg-sky-400 shrink-0" {}

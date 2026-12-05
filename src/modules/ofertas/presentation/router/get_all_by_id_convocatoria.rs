@@ -1,6 +1,6 @@
 use std::sync::RwLock;
 
-use actix_web::{HttpResponse, Responder, get, web};
+use actix_web::{HttpResponse, Responder, web};
 
 use crate::{
     general_types::State,
@@ -12,7 +12,6 @@ use crate::{
     },
 };
 
-#[get("/convocatoria/{id}")]
 pub async fn get_all_by_id_convocatoria(
     state: web::Data<RwLock<State>>,
     params: web::Path<i32>,

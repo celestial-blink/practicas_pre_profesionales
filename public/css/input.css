@@ -3,13 +3,17 @@
 @source "../../src/maud/**/*.rs";
 @source "../js/**/*.js";
 
-@base {
+@layer base {
     body {
         font-family: 'Inter', 'sans-serif';
     }
+
+    .convocatorias {
+        @apply [&_ul]:list-disc [&_ul]:space-y-1.5 [&_ol]:list-decimal [&_ol]:space-y-1.5 [&_ul, &_ol]:pl-5 [&_p]:leading-relaxed [&_a]:text-rose-400 [&_a]:font-medium [&_a]:underline [&_a]:underline-offset-2 [&_a:hover]:text-rose-300 [&_a]:wrap-break-word [&_strong]:text-white [&_strong]:font-semibold [&_h3]:text-white [&_h3]:font-semibold [&_h3]:mt-3 [&_table]:w-full [&_table]:block [&_table]:overflow-x-auto leading-relaxed wrap-break-word;
+    }
 }
 
-@theme {
+@layer theme {
     --color-dark-background: oklch(13.85% 0.025 273.24);
     --color-dark-card: oklch(18.74% 0.024 280.08);
 }

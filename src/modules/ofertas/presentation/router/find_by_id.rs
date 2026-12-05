@@ -1,6 +1,6 @@
 use std::sync::RwLock;
 
-use actix_web::{HttpResponse, Responder, get, web};
+use actix_web::{HttpResponse, Responder, web};
 
 use crate::{
     general_types::State,
@@ -10,7 +10,6 @@ use crate::{
     },
 };
 
-#[get("/{id}")]
 pub async fn find_by_id(state: web::Data<RwLock<State>>, params: web::Path<i32>) -> impl Responder {
     let id = params.into_inner();
     let infrastructure = MariaDbRepository::new(state.read().unwrap().db.clone());

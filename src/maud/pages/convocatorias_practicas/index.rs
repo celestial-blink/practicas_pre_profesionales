@@ -39,9 +39,7 @@ pub async fn convocatorias_practicas(
 
     let state = state.read().unwrap();
 
-    let convocatoria = get_one_by_alias
-        .execute(&state.db, alias.into_inner())
-        .await;
+    let convocatoria = get_one_by_alias.execute(&state.db, alias.clone()).await;
 
     if convocatoria.is_ok() {
         let params = GetAllActivesParamsDto {
@@ -74,7 +72,7 @@ pub async fn convocatorias_practicas(
                 title: og_title,
                 metadata: None,
                 alternative_metadata: Some(meta),
-                canonical: Some(format!("https://practicasperu.com/convocatorias_practicas/{}", convocatoria.as_ref().unwrap().alias)),
+                canonical: Some(format!("https://practicasperu.com/convocatorias_practicas/{}", alias.into_inner())),
                 scripts_extra: None,
                 css_extra: None,
                 include_analytics: true,
@@ -105,7 +103,7 @@ pub async fn convocatorias_practicas(
                 title: "Convocatoria no encontrada".to_string(),
                 metadata: None,
                 alternative_metadata: None,
-                canonical: Some("https://practicasperu.com/convocatorias_practicas".to_string()),
+                canonical: Some(format!("https://practicasperu.com/convocatorias_practicas/{}", alias.into_inner())),
                 scripts_extra: None,
                 css_extra: None,
                 include_analytics: true,
