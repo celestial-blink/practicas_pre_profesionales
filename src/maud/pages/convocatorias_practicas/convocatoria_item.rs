@@ -8,8 +8,6 @@ pub fn convocatoria_item_view(convocatoria: Convocatoria) -> Markup {
     let now = OffsetDateTime::now_utc();
     let expired = PrimitiveDateTime::new(now.date(), now.time()) > convocatoria.fin_convocatoria;
 
-    let wrapper_class = "[&_ul]:list-disc [&_ul]:space-y-1.5 [&_ol]:list-decimal [&_ol]:space-y-1.5 [&_ul,&_ol]:pl-5 [&_p]:leading-relaxed [&_a]:text-rose-400 [&_a]:font-medium [&_a]:underline [&_a]:underline-offset-2 [&_a:hover]:text-rose-300 [&_a]:break-words [&_strong]:text-white [&_strong]:font-semibold [&_h3]:text-white [&_h3]:font-semibold [&_h3]:mt-3 [&_table]:w-full [&_table]:block [&_table]:overflow-x-auto leading-relaxed break-words";
-
     html!(
         div class="flex flex-col gap-6" {
             section class="bg-slate-900/70 backdrop-blur-xl p-5 sm:p-7 md:p-8 rounded-3xl border border-slate-800/80 shadow-xl shadow-black/25" {

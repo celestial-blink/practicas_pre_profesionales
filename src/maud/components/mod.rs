@@ -1,10 +1,6 @@
 pub mod convocatoria;
 pub mod convocatoria_item;
-pub mod convocatoria_section;
 pub mod footer;
 pub mod head;
 pub mod header;
-pub mod left_home;
-pub mod menu_home;
 pub mod oferta;
-pub mod right_home;
