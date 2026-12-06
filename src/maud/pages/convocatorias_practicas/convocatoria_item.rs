@@ -80,7 +80,7 @@ pub fn convocatoria_item_view(convocatoria: Convocatoria) -> Markup {
                 }
             }
 
-            section class="bg-slate-900/70 backdrop-blur-xl p-5 sm:p-7 md:p-8 rounded-3xl border border-slate-800/80 shadow-lg shadow-black/20" {
+            section class="sm:bg-slate-900/70 sm:backdrop-blur-xl sm:p-7 md:p-8 rounded-3xl sm:border sm:border-slate-800/80 sm:shadow-lg sm:shadow-black/20" {
                 h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2.5 mb-5" {
                     span class="w-1 h-5 rounded-full bg-rose-500 shrink-0" {}
                     "Lista de vacantes"
