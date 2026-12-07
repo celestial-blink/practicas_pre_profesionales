@@ -93,6 +93,7 @@ async fn main() -> std::io::Result<()> {
             .route("/departamento/{alias}", web::get().to(maud::pages::departamento::index::departamento_view))
             .route("/formacion/{alias}", web::get().to(maud::pages::formacion::index::formacion_view))
             .route("/organizacion/{alias}", web::get().to(maud::pages::organizacion::index::organizacion_view))
+            .route("/carreras", web::get().to(maud::pages::carreras::index::carreras_view))
             .default_service(web::route().to(maud::pages::not_found::index::not_found_view))
             .app_data(general_state.clone())
             .app_data(TempFileConfig::default().directory(&temp_dir))

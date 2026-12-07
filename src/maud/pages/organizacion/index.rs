@@ -126,7 +126,7 @@ pub async fn organizacion_view(
         (header(header_items()))
         (hero(HeroProps {
             title: format!("Prácticas pre y profesionales en {} - Prácticas Pre y Profesionales en Perú", nombre_comercial),
-            description: format!("Encuentra las mejores prácticas pre y profesionales en {}", nombre_comercial),
+            description: format!("Revisa las convocatorias vigentes, requisitos y fechas límite para postular"),
         }))
         section class="pt-4 pb-16 sm:pb-20 bg-slate-950 min-h-[60vh]" {
             div class="flex flex-col gap-6 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" {

@@ -1,4 +1,5 @@
 pub mod busqueda;
+pub mod carreras;
 pub mod convocatorias_practicas;
 pub mod departamento;
 pub mod departamentos;

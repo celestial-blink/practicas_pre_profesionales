@@ -10,7 +10,7 @@ pub fn convocatoria_item_view(convocatoria: Convocatoria) -> Markup {
 
     html!(
         div class="flex flex-col gap-6" {
-            section class="bg-slate-900/70 backdrop-blur-xl p-5 sm:p-7 md:p-8 rounded-3xl border border-slate-800/80 shadow-xl shadow-black/25" {
+            section class="bg-slate-900/70 backdrop-blur-xl p-5 sm:p-6 rounded-3xl border border-slate-800/80 shadow-xl shadow-black/25" {
                 div class="pb-6 border-b border-slate-800/80" {
                     @if expired {
                         div class="inline-flex items-center gap-2 bg-rose-500/10 text-rose-400 border border-rose-500/25 px-3 py-1 rounded-full font-semibold text-xs sm:text-sm mb-4" {
