@@ -49,7 +49,7 @@ pub async fn home_index(state: Data<RwLock<State>>) -> AwResult<Markup> {
 
     let top_carreras_props = top::TopProps {
         description: "Las carreras con mayor demanda este mes.",
-        link: "/convocatorias",
+        link: "/carreras",
         link_text: "Ver carreras",
         title: "Explora por Áreas",
         items: vec![
